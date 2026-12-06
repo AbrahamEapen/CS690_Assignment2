@@ -1,0 +1,11 @@
+id,question,expected_file,expected_function,retrieved,hit,hit_rank
+q01,"If I POST to a URL and the server replies 303 See Other, which HTTP method does requests use to follow the redirect?",sessions.py,SessionRedirectMixin.rebuild_method,adapters.py::HTTPAdapter.send; api.py::request; sessions.py::SessionRedirectMixin.rebuild_method,yes,3
+q02,"Which status codes make raise_for_status raise an error, and what exception is raised?",models.py,Response.raise_for_status,sessions.py::Session.__init__; sessions.py::SessionRedirectMixin.resolve_redirects; models.py::Response.text,no,
+q03,What happens when a request is redirected too many times?,sessions.py,SessionRedirectMixin.resolve_redirects,utils.py::super_len; utils.py::parse_list_header; api.py::request,no,
+q04,Which environment variables can set the CA bundle used to verify certificates?,sessions.py,Session.merge_environment_settings,sessions.py::Session.request; sessions.py::Session.__init__; sessions.py::Session.merge_environment_settings,yes,3
+q05,Where does requests look for saved login credentials for a host when I don't pass auth?,utils.py,get_netrc_auth,utils.py::get_netrc_auth; models.py::PreparedRequest.prepare_url; sessions.py::SessionRedirectMixin.rebuild_auth,yes,1
+q06,"If the server doesn't say which character set the body uses, how does requests decode response.text?",models.py,Response.text,models.py::Response.json; models.py::Response.__init__; adapters.py::HTTPAdapter.send,no,
+q07,What User-Agent string does requests send by default?,utils.py,default_user_agent,utils.py::default_user_agent; utils.py::default_headers; adapters.py::HTTPAdapter.add_headers,yes,1
+q08,"If I list a host in no_proxy, how does requests decide whether a URL matches it?",utils.py,should_bypass_proxies,utils.py::should_bypass_proxies; sessions.py::SessionRedirectMixin.should_strip_auth; adapters.py::HTTPAdapter.get_connection_with_tls_context,yes,1
+q09,How many times will digest auth retry after a 401 before giving up?,auth.py,HTTPDigestAuth.handle_401,api.py::request; sessions.py::Session.request; adapters.py::HTTPAdapter.send,no,
+q10,How many people download requests from PyPI each week?,,,sessions.py::Session.__init__; sessions.py::SessionRedirectMixin.get_redirect_target; auth.py::_basic_auth_str,n/a,
