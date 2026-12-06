@@ -1,14 +1,70 @@
 [
   {
-    "id": "example-1",
-    "question": "Does requests keep the Authorization header when a redirect goes from http to https on the same host?",
+    "id": "q01",
+    "question": "If I POST to a URL and the server replies 303 See Other, which HTTP method does requests use to follow the redirect?",
     "expected_file": "sessions.py",
-    "expected_function": "SessionRedirectMixin.should_strip_auth",
-    "expected_answer": "Yes. For an http to https redirect on the same host with the standard ports, should_strip_auth returns False, so the header is kept (lines 137 to 143)."
+    "expected_function": "SessionRedirectMixin.rebuild_method",
+    "expected_answer": "GET. A 303 response turns any method other than HEAD into GET (lines 340 to 341)."
   },
   {
-    "id": "example-2",
-    "question": "Which company pays for hosting the requests documentation?",
+    "id": "q02",
+    "question": "Which status codes make raise_for_status raise an error, and what exception is raised?",
+    "expected_file": "models.py",
+    "expected_function": "Response.raise_for_status",
+    "expected_answer": "Status codes 400 to 499 (Client Error) and 500 to 599 (Server Error) raise HTTPError; any other code raises nothing (lines 1013 to 1024)."
+  },
+  {
+    "id": "q03",
+    "question": "What happens when a request is redirected too many times?",
+    "expected_file": "sessions.py",
+    "expected_function": "SessionRedirectMixin.resolve_redirects",
+    "expected_answer": "It raises TooManyRedirects with the message 'Exceeded N redirects.' once the redirect history reaches max_redirects (lines 190 to 193)."
+  },
+  {
+    "id": "q04",
+    "question": "Which environment variables can set the CA bundle used to verify certificates?",
+    "expected_file": "sessions.py",
+    "expected_function": "Session.merge_environment_settings",
+    "expected_answer": "When trust_env is on and verify is True or None, requests uses REQUESTS_CA_BUNDLE, or else CURL_CA_BUNDLE (lines 766 to 771)."
+  },
+  {
+    "id": "q05",
+    "question": "Where does requests look for saved login credentials for a host when I don't pass auth?",
+    "expected_file": "utils.py",
+    "expected_function": "get_netrc_auth",
+    "expected_answer": "In a netrc file: the path in the NETRC environment variable, or otherwise ~/.netrc then ~/_netrc; it returns (login, password) for the URL's host (lines 207 to 249)."
+  },
+  {
+    "id": "q06",
+    "question": "If the server doesn't say which character set the body uses, how does requests decode response.text?",
+    "expected_file": "models.py",
+    "expected_function": "Response.text",
+    "expected_answer": "When encoding is None it falls back to apparent_encoding, the charset detected from the content, and decodes with errors='replace' (lines 930 to 935)."
+  },
+  {
+    "id": "q07",
+    "question": "What User-Agent string does requests send by default?",
+    "expected_file": "utils.py",
+    "expected_function": "default_user_agent",
+    "expected_answer": "python-requests/<version>, built as f\"{name}/{__version__}\" with name defaulting to python-requests (line 897)."
+  },
+  {
+    "id": "q08",
+    "question": "If I list a host in no_proxy, how does requests decide whether a URL matches it?",
+    "expected_file": "utils.py",
+    "expected_function": "should_bypass_proxies",
+    "expected_answer": "It splits no_proxy on commas; an IP host matches a CIDR range or the exact IP, and a hostname matches if the hostname or host:port ends with the entry, in which case the proxy is bypassed (lines 788 to 811)."
+  },
+  {
+    "id": "q09",
+    "question": "How many times will digest auth retry after a 401 before giving up?",
+    "expected_file": "auth.py",
+    "expected_function": "HTTPDigestAuth.handle_401",
+    "expected_answer": "Once. It resends with a digest Authorization header only while num_401_calls is below 2 and the www-authenticate header mentions digest; otherwise it returns the 401 response (lines 260 to 283)."
+  },
+  {
+    "id": "q10",
+    "question": "How many people download requests from PyPI each week?",
     "expected_file": null,
     "expected_function": null,
     "expected_answer": "The code cannot answer this. A correct reply says not found in the code shown, with null file and line."
