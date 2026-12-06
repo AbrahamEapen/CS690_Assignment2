@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "e074862cf20fd30b5607350425f3c184",
+  "asked_at": "2026-12-06T23:32:52+00:00",
+  "input_tokens": 380,
+  "output_tokens": 24,
+  "text": "{\"answer\":\"python-requests/{__version__}\",\"file\":\"utils.py\",\"line\":897}"
+}

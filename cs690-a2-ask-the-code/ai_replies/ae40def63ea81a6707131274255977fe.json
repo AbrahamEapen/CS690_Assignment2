@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "ae40def63ea81a6707131274255977fe",
+  "asked_at": "2026-12-06T23:32:37+00:00",
+  "input_tokens": 2197,
+  "output_tokens": 39,
+  "text": "{\n  \"answer\": \"GET (unless the original method is HEAD, which remains HEAD).\",\n  \"file\": \"sessions.py\",\n  \"line\": 340\n}"
+}

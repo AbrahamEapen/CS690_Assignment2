@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "554a398908fd217b0856eba2d50d1c4a",
+  "asked_at": "2026-12-06T23:32:51+00:00",
+  "input_tokens": 2024,
+  "output_tokens": 424,
+  "text": "{\n  \"answer\": \"If the server does not specify a charset, `Response.text` uses `Response.apparent_encoding`, which is guessed from the response bytes using `charset_normalizer` (or `chardet`, depending on the Requests installation). It then decodes the body with that guessed encoding, using replacement characters for invalid byte sequences. This is separate from `Response.json()`: for JSON without an encoding, Requests first tries to detect UTF-8, UTF-16, or UTF-32 as required by the JSON specification, and falls back to `response.text` if that fails.\",\n  \"file\": \"requests/models.py\",\n  \"line\": \"Response.text and Response.apparent_encoding, approximately lines 906-930\"\n}"
+}

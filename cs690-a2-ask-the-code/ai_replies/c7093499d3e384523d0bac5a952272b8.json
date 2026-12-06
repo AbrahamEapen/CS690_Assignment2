@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "c7093499d3e384523d0bac5a952272b8",
+  "asked_at": "2026-12-06T23:31:55+00:00",
+  "input_tokens": 1936,
+  "output_tokens": 85,
+  "text": "{\"answer\":\"get_netrc_auth looks for saved credentials in the NETRC environment variable's file, or in the user's home directory using the configured NETRC_FILES names, and retrieves credentials for the URL's host. It is used by SessionRedirectMixin.rebuild_auth only when trust_env is enabled; the shown code does not show the no-auth initial request path.\",\"file\":\"utils.py\",\"line\":218}"
+}

@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "f5ec77d21c4ad2394dbce7d38d74568e",
+  "asked_at": "2026-12-06T23:32:15+00:00",
+  "input_tokens": 54897,
+  "output_tokens": 123,
+  "text": "{\"answer\":\"Response.text falls back to the apparent_encoding detected by charset_normalizer or chardet when no encoding is set, then decodes the content with that encoding. This behavior is implemented in Response.text.\",\"file\":\"models.py\",\"line\":930}"
+}

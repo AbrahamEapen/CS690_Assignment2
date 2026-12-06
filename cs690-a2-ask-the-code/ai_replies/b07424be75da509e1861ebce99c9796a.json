@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "b07424be75da509e1861ebce99c9796a",
+  "asked_at": "2026-12-06T23:32:46+00:00",
+  "input_tokens": 1568,
+  "output_tokens": 123,
+  "text": "{\n  \"answer\": \"Requests looks for credentials in a netrc file. If the NETRC environment variable is set, it uses that file. Otherwise, it checks the first existing file under the user's home directory from NETRC_FILES (typically ~/.netrc, and on Windows also ~/.netrc). It matches the URL's hostname, ignoring the port, and uses the corresponding login and password. This lookup is enabled when environment trust is enabled (Session.trust_env=True by default), including during redirects.\",\n  \"file\": \"utils.py\",\n  \"line\": \"207-245\"\n}"
+}

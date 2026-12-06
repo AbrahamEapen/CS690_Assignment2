@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "be3cedede4c4247dcdce04f03877d84d",
+  "asked_at": "2026-12-06T23:32:16+00:00",
+  "input_tokens": 54888,
+  "output_tokens": 67,
+  "text": "{\"answer\":\"Requests sends a default User-Agent in the form `python-requests/<version>`. The default version is `2.32.3`, so the string is `python-requests/2.32.3`, as defined by `default_user_agent`.\",\"file\":\"utils.py\",\"line\":897}"
+}

@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "d431a74522cb0e1ee82d2257ce47ac06",
+  "asked_at": "2026-12-06T23:32:32+00:00",
+  "input_tokens": 466,
+  "output_tokens": 44,
+  "text": "{\"answer\":\"default_user_agent returns a string consisting of the name (defaulting to \\\"python-requests\\\") followed by \\\"/\\\" and the package version.\",\"file\":\"utils.py\",\"line\":897}"
+}

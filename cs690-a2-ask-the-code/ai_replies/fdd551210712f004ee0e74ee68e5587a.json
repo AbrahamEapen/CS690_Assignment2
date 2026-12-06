@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "fdd551210712f004ee0e74ee68e5587a",
+  "asked_at": "2026-12-06T23:32:04+00:00",
+  "input_tokens": 54904,
+  "output_tokens": 47,
+  "text": "{\"answer\":\"It changes the redirected request method to GET. SessionRedirectMixin.rebuild_method does this for a 303 See Other response when the original method is not HEAD.\",\"file\":\"sessions.py\",\"line\":340}"
+}

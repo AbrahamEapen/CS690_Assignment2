@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "9642407e89a097fd8a4e454a554eb453",
+  "asked_at": "2026-12-06T23:32:54+00:00",
+  "input_tokens": 1500,
+  "output_tokens": 183,
+  "text": "{\n  \"answer\": \"Requests first removes spaces from the no_proxy value and splits it on commas. For IPv4 URLs, an entry matches if it is the exact IP address or a CIDR containing the address. For hostnames, it builds the hostname with its explicitly specified port (for example, example.com:8080) and bypasses the proxy if either the hostname or that host-with-port ends with a no_proxy entry. Thus, matching is a suffix match, not an exact host-boundary match: listing `example.com` also matches `www.example.com`, while an entry such as `example.com:8080` matches that port. If no direct match is found, Requests also delegates to the platform's `proxy_bypass()` behavior. A URL without a hostname bypasses proxies.\",\n  \"file\": \"utils.py\",\n  \"line\": \"777-823\"\n}"
+}

@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "323ccfb6ba62383dd29e0cb29314d682",
+  "asked_at": "2026-12-06T23:32:30+00:00",
+  "input_tokens": 762,
+  "output_tokens": 44,
+  "text": "{\"answer\":\"If Response.encoding is None, Response.text uses the response's apparent_encoding to guess the character set, then decodes the content with errors replaced.\",\"file\":\"models.py\",\"line\":931}"
+}

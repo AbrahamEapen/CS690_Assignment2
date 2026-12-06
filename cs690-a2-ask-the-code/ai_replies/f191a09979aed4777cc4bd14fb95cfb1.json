@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "f191a09979aed4777cc4bd14fb95cfb1",
+  "asked_at": "2026-12-06T23:32:44+00:00",
+  "input_tokens": 2042,
+  "output_tokens": 45,
+  "text": "{\n  \"answer\": [\n    \"REQUESTS_CA_BUNDLE\",\n    \"CURL_CA_BUNDLE\"\n  ],\n  \"file\": \"sessions.py\",\n  \"line\": \"766-770\"\n}"
+}

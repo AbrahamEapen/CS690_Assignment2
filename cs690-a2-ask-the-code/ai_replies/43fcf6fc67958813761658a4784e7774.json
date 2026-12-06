@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "43fcf6fc67958813761658a4784e7774",
+  "asked_at": "2026-12-06T23:32:58+00:00",
+  "input_tokens": 2916,
+  "output_tokens": 237,
+  "text": "{\n  \"answer\": \"Digest authentication retries once after the initial 401 response, for a maximum of 2 total requests. The adapter's max_retries setting does not control this authentication retry.\",\n  \"file\": \"requests/auth.py\",\n  \"line\": \"HTTPDigestAuth.handle_401 (line numbers vary by version)\"\n}"
+}

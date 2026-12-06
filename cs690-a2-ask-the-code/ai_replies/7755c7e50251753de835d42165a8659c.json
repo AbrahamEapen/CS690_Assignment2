@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "7755c7e50251753de835d42165a8659c",
+  "asked_at": "2026-12-06T23:32:29+00:00",
+  "input_tokens": 967,
+  "output_tokens": 52,
+  "text": "{\"answer\":\"get_netrc_auth looks for a NETRC environment-variable path, or otherwise checks ~/._netrc and ~/.netrc, then retrieves credentials for the URL's host from that file.\",\"file\":\"utils.py\",\"line\":208}"
+}

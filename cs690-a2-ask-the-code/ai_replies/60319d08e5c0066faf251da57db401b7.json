@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "60319d08e5c0066faf251da57db401b7",
+  "asked_at": "2026-12-06T23:32:43+00:00",
+  "input_tokens": 1869,
+  "output_tokens": 306,
+  "text": "{\n  \"answer\": \"Requests raises a `requests.exceptions.TooManyRedirects` exception when the redirect count reaches the session's `max_redirects` limit (30 by default).\",\n  \"file\": \"sessions.py\",\n  \"line\": \"approximately 190\"\n}"
+}

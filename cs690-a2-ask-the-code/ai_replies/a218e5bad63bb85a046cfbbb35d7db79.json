@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "a218e5bad63bb85a046cfbbb35d7db79",
+  "asked_at": "2026-12-06T23:32:12+00:00",
+  "input_tokens": 54895,
+  "output_tokens": 44,
+  "text": "{\"answer\":\"Session.prepare_request looks for saved credentials in the netrc file via get_netrc_auth(request.url) when no explicit or session auth is provided.\",\"file\":\"sessions.py\",\"line\":480}"
+}

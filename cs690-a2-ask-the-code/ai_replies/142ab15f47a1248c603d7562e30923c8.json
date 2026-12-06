@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "142ab15f47a1248c603d7562e30923c8",
+  "asked_at": "2026-12-06T23:32:19+00:00",
+  "input_tokens": 54897,
+  "output_tokens": 133,
+  "text": "{\"answer\":\"In should_bypass_proxies, requests removes spaces, splits no_proxy on commas, and considers a URL matched when its hostname or hostname-with-port ends with an entry; IPv4 entries can also match exactly or by CIDR.\",\"file\":\"utils.py\",\"line\":808}"
+}

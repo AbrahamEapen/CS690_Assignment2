@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "04d16cb38c70a2a3b7f8342e2fbc49d0",
+  "asked_at": "2026-12-06T23:32:10+00:00",
+  "input_tokens": 54891,
+  "output_tokens": 52,
+  "text": "{\"answer\":\"Session.merge_environment_settings checks REQUESTS_CA_BUNDLE first and then CURL_CA_BUNDLE to set the CA bundle used for certificate verification; it applies them when verify is True or None.\",\"file\":\"sessions.py\",\"line\":766}"
+}

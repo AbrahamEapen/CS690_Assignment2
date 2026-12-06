@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "935667b5ec55dc85f3c33710a81a377b",
+  "asked_at": "2026-12-06T23:31:57+00:00",
+  "input_tokens": 2392,
+  "output_tokens": 69,
+  "text": "{\"answer\":\"Response.text uses self.encoding when set; if it is unset, the shown code does not specify how the character set is chosen. Response.json may guess UTF-8, UTF-16, or UTF-32 for JSON, but that does not establish Response.text behavior.\",\"file\":\"models.py\",\"line\":680}"
+}

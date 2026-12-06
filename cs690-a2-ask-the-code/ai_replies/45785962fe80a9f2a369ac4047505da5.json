@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "45785962fe80a9f2a369ac4047505da5",
+  "asked_at": "2026-12-06T23:32:25+00:00",
+  "input_tokens": 740,
+  "output_tokens": 49,
+  "text": "{\"answer\":\"Response.raise_for_status raises an HTTPError for status codes from 400 through 499 or 500 through 599 (that is, 400–599).\",\"file\":\"models.py\",\"line\":1023}"
+}

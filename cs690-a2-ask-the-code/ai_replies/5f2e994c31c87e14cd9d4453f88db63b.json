@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "5f2e994c31c87e14cd9d4453f88db63b",
+  "asked_at": "2026-12-06T23:32:34+00:00",
+  "input_tokens": 877,
+  "output_tokens": 55,
+  "text": "{\"answer\":\"HTTPDigestAuth.handle_401 retries with digest authentication once after a 401, because it only sends a new request while num_401_calls is less than 2; otherwise it returns the response.\",\"file\":\"auth.py\",\"line\":260}"
+}

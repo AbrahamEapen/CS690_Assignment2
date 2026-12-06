@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "2badcf6c77fa69ae9de877762cebdde7",
+  "asked_at": "2026-12-06T23:32:08+00:00",
+  "input_tokens": 54889,
+  "output_tokens": 38,
+  "text": "{\"answer\":\"SessionRedirectMixin.resolve_redirects raises a TooManyRedirects exception when the redirect history reaches the maximum allowed redirects.\",\"file\":\"sessions.py\",\"line\":190}"
+}

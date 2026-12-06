@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "46718968ebcd415c191d334ae00a5816",
+  "asked_at": "2026-12-06T23:31:54+00:00",
+  "input_tokens": 2410,
+  "output_tokens": 55,
+  "text": "{\"answer\":\"The REQUESTS_CA_BUNDLE or CURL_CA_BUNDLE environment variables can set the CA bundle used for certificate verification, when verify is True or None. Session.merge_environment_settings uses them in that order.\",\"file\":\"sessions.py\",\"line\":768}"
+}

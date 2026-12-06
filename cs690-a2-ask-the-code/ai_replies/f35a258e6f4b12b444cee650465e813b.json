@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.6-luna",
+  "prompt_key": "f35a258e6f4b12b444cee650465e813b",
+  "asked_at": "2026-12-06T23:32:00+00:00",
+  "input_tokens": 1868,
+  "output_tokens": 57,
+  "text": "{\"answer\":\"should_bypass_proxies checks whether the URL hostname, or the hostname with its port, ends with any entry in the comma-separated no_proxy list (after removing spaces); a match means proxies are bypassed.\",\"file\":\"utils.py\",\"line\":808}"
+}
