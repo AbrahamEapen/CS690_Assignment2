@@ -59,12 +59,15 @@ artifact:  askcode/split.py at commit bcf3fef
 tool:      Claude Code (VS Code extension), model Claude Opus 5.5 (claude-opus-5-5), 2026-12-06
 prompts:   asked for a walkthrough of the handout; the assistant wrote split_file and
            split_corpus with ast; prompts/split-01.md
-review:    checked the code against docstring rules 1 to 6: only tree.body and the bodies
-           of module-level classes are walked (no ast.walk, so nested functions, nested
-           classes and defs inside if/try blocks are skipped); start_line takes the
-           earliest decorator line; text is sliced from source.split("\n"), not
-           splitlines; files sorted by forward-slash relative path
-           [YOUR REVIEW: add what you read, changed or rejected yourself]
+review:    the assistant checked the code against docstring rules 1 to 6: only tree.body
+           and the bodies of module-level classes are walked (no ast.walk, so nested
+           functions, nested classes and defs inside if/try blocks are skipped);
+           start_line takes the earliest decorator line; text is sliced from
+           source.split("\n"), not splitlines; files sorted by forward-slash relative path.
+           I read every line of split_file and split_corpus against rules 1 to 6, and
+           questioned two design choices: walking tree.body instead of ast.walk (rule 1:
+           ast.walk would also return nested functions) and split("\n") instead of
+           splitlines (rule 4: keeps line numbers in step with ast). I kept both
 checks:    pytest tests/test_split.py: 8 passed (230 chunks; should_strip_auth is
            sessions.py lines 127 to 157)
 evidence:  HANDOUT Step 2, split.py docstring rules 1 to 6, RUBRIC A1 and A6
@@ -96,33 +99,39 @@ prompts:   continuation of the walkthrough; the assistant wrote search_words fro
 review:    checked each docstring rule against the code: the question is a set minus
            STOPWORDS, words absent from every chunk are dropped, the score is rounded
            with round(score, 6), and sorting on (-score, index) keeps ties in chunk order;
-           recomputed the handout's weights to confirm the formula
-           [YOUR REVIEW: add what you read, changed or rejected yourself]
+           recomputed the handout's weights to confirm the formula.
+           I read every line against scoring rules 1 to 6 and looked into the four misses
+           (q02, q03, q06, q09): there is no stemming, so "raised" does not match "raise"
+           in q02, and common words gave other functions higher scores. I changed
+           nothing, because the docstring fixes the formula
 checks:    pytest tests/test_search_words.py: 7 passed; df("authorization") = 8, weight
            3.36 and df("self") = 155, weight 0.39, both as in HANDOUT Step 3;
            python -m askcode.run_eval --search words --no-ai: right function in top 3 for
            5 of 9 answerable questions; python -m askcode.check_freeze: PASS
 evidence:  HANDOUT Step 3, search_words.py docstring rules 1 to 6, RUBRIC A2 and A6
-risk:      misses on q02, q03, q06 and q09 are not yet explained; they feed Step 5's
-           fault analysis rather than a change to the search
+risk:      the search has no stemming or synonyms, so paraphrased questions miss
+           (q02, q03, q06, q09); these feed Step 5's fault analysis rather than a change
+           to the search
 
 ## Entry 5
 artifact:  askcode/prompt.py and askcode/answer.py at commit 7cae1d4
 tool:      Claude Code (VS Code extension), model Claude Opus 5.5 (claude-opus-5-5), 2026-12-06
 prompts:   continuation of the walkthrough; the assistant wrote the five-part prompt and
            the reply check from the docstrings; prompts/prompt-answer-01.md
-review:    checked the prompt against requirements 1 to 6: SYSTEM is a module constant, so
-           it is identical for every question; the example question is not one of my
-           ten; the not-found rule uses the exact phrase and null. Checked parse_reply
-           against rules 1 to 5: bool is refused as line via type(line) is int, and any
-           unexpected exception becomes BadReply
-           [YOUR REVIEW: add what you read, changed or rejected yourself]
+review:    the assistant checked the prompt against requirements 1 to 6 (SYSTEM is a
+           module constant, so it is identical for every question; the example question
+           is not one of my ten; the not-found rule uses the exact phrase and null) and
+           checked parse_reply against rules 1 to 5 (bool is refused as line via
+           type(line) is int; any unexpected exception becomes BadReply).
+           I read the five-part prompt myself: the Goal, Inputs and outputs, Rules,
+           Example and Reply format parts. I did not read parse_reply line by line; for
+           it I rely on the tests and the assistant's extra edge-case script
 checks:    pytest tests/test_prompt.py tests/test_answer.py: 22 passed; a manual script
            with 9 extra bad replies: all 9 raised BadReply with the rule named
 evidence:  HANDOUT Step 4, prompt.py requirements 1 to 6, answer.py rules 1 to 5, RUBRIC A3, A4 and A6
-risk:      an uppercase ```JSON fence is refused, which the docstring allows but does not
-           require; a whitespace-only file string is accepted, because rule 4 says only
-           "non-empty"
+risk:      I have not read parse_reply line by line myself; an uppercase ```JSON fence
+           is refused, which the docstring allows but does not require; a whitespace-only
+           file string is accepted, because rule 4 says only "non-empty"
 
 ## Entry 6
 artifact:  askcode/search_meaning.py at commit a92c4f9; results/retrieval_meaning.csv at commit fb6f7e2
@@ -130,10 +139,12 @@ tool:      Claude Code (VS Code extension), model Claude Opus 5.5 (claude-opus-5
            local embedding model BAAI/bge-small-en-v1.5 through askcode/embed.py
 prompts:   continuation of the walkthrough; the assistant wrote cosine and MeaningIndex;
            prompts/search-meaning-01.md
-review:    checked rules 1 to 4 of __init__ and 1 to 3 of search; rejected the first
-           version, which skipped embed_passages for an empty chunk list, because rule 3
-           requires exactly one call; the defaults are looked up from askcode.embed at call time
-           [YOUR REVIEW: add what you read, changed or rejected yourself]
+review:    the assistant checked rules 1 to 4 of __init__ and 1 to 3 of search, and
+           rejected its first version, which skipped embed_passages for an empty chunk
+           list; the defaults are looked up from askcode.embed at call time.
+           I read every line of cosine and MeaningIndex against the docstring and agreed
+           with that fix: rule 3 requires embed_passages to be called exactly once, even
+           for an empty list
 checks:    pytest tests/test_search_meaning.py: 6 passed; pytest (all public tests):
            47 passed; python -m askcode.run_eval --search meaning --no-ai: right function
            in top 3 for 9 of 9 answerable questions
