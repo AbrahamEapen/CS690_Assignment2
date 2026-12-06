@@ -40,13 +40,19 @@ changed:   two misses were retrieval failures, so I looked at why word search mi
 ## My entries
 
 ## Entry 1
-artifact:  (pending: setup, written once provider prices are looked up)
-tool:
-prompts:
-review:
-checks:
-evidence:
-risk:
+artifact:  .env settings (not committed) and the .venv environment; provider openai, model
+           gpt-5.6-luna (default, AI_MODEL left blank); prices $0.10 per million input tokens
+           and $0.50 per million output tokens, from https://openai.com/api/pricing/ on
+           2026-12-06 (cached input $0.01 per million is listed there but not used by run_eval)
+tool:      Claude Code (VS Code extension), model Claude Opus 5.5 (claude-opus-5-5), 2026-12-06
+prompts:   switched from Anthropic to OpenAI; gave the prices I looked up; prompts/setup-01.md
+review:    I looked the prices up myself on OpenAI's pricing page and pasted my key into .env
+           myself; checked that .env is git-ignored (git check-ignore) before any commit;
+           set AI_PROVIDER=openai so an Anthropic key added later cannot switch provider
+checks:    python -m askcode.check_setup: All checks passed (Python 3.12.3, corpus 18 files
+           and 5,642 lines, AI call 13 tokens in and 4 out, embedding model 384 numbers)
+evidence:  HANDOUT Step 0, README Setup steps 1 to 5
+risk:      prices can change after 2026-12-06; costs in results use these two numbers
 
 ## Entry 2
 artifact:  askcode/split.py at commit bcf3fef
@@ -144,3 +150,57 @@ changed:   meaning search wins on paraphrased questions (q02, q06, q09), and wor
            get_netrc_auth also shares "auth", "host" and "pass"; I
            kept word search as the top3 context for Steps 5 and 6, as the handout requires,
            and will use these ranks in REPORT section 4
+
+## Entry 7
+artifact:  results/top3_words_five_part.csv, whole_five_part.csv and gold_five_part.csv;
+           replies at commit 9aec437, marks at commit 79cd24d
+tool:      askcode run_eval, openai gpt-5.6-luna, 2026-12-06; marking helped by Claude Code
+           (VS Code extension), model Claude Opus 5.5 (claude-opus-5-5), 2026-12-06
+prompts:   the five-part prompt in askcode/prompt.py at commit f1c4bfd; my run approval and
+           marking decisions in prompts/experiments-01.md
+review:    read all 30 replies next to my expected answers and marked the correct column;
+           decided three borderline rows myself: top3 q08 yes (hostname matching is right,
+           the IP branch is left out), whole q05 yes ("the netrc file" answers where,
+           although it cites the caller Session.prepare_request), gold q05 no (it names a
+           non-existent ~/._netrc and reverses the order of ~/.netrc and ~/_netrc)
+checks:    dry runs first: estimated input $0.0023, $0.0544 and $0.0009;
+           python -m askcode.run_eval --search words --context top3 --prompt five_part:
+           valid JSON 10 of 10, right place 6 of 10, $0.0025;
+           python -m askcode.run_eval --context whole --prompt five_part: valid JSON 10 of
+           10, right place 9 of 10, $0.0552;
+           python -m askcode.run_eval --context gold --prompt five_part: valid JSON 10 of
+           10, right place 10 of 10, $0.0011;
+           a rerun after marking made no new replies (still 40 in ai_replies/) and changed
+           only the correct column
+evidence:  HANDOUT Step 5, RUBRIC B3, B4, B5, C1, C2 and C5
+risk:      one run each, and a fresh run may answer differently; the marks are my judgement
+           against one-sentence expected answers
+dataset:   questions/questions.json at commit cbb60a1; corpus requests v2.32.3
+result:    correct: top3_words 6 of 10 (21,919 input tokens, $0.0025), whole 10 of 10
+           (548,938 input tokens, $0.0552), gold 9 of 10 (8,212 input tokens, $0.0011);
+           all four top3 misses (q02, q03, q06, q09) have hit = no and gold = yes, so all
+           are retrieval failures; Table 2 and Table 3 of python -m askcode.summary
+changed:   I left the prompt alone, because generation was never the fault in top3; the
+           fix that would help is retrieval: meaning search (Step 7) found all four missed
+           functions in its top 3
+
+## Entry 8
+artifact:  results/top3_words_minimal.csv; replies at commit 9aec437, marks at commit 79cd24d
+tool:      askcode run_eval, openai gpt-5.6-luna, 2026-12-06; analysis helped by Claude Code
+           (VS Code extension), model Claude Opus 5.5 (claude-opus-5-5), 2026-12-06
+prompts:   the given build_prompt_minimal in askcode/core.py; prompts/minimal-01.md
+review:    read all 10 replies and marked correct; re-ran parse_reply on the 7 rejected
+           replies to see which rule failed: 6 gave line as a string or range ("766-770",
+           "approximately 190") and q04 gave answer as a list; also saw that on q02, q03,
+           q06 and q09 the minimal replies answered from memory although the right
+           function was not in the code shown
+checks:    python -m askcode.run_eval --search words --context top3 --prompt minimal:
+           valid JSON 3 of 10, right place 3 of 10, 18,239 input tokens, $0.0027
+evidence:  HANDOUT Step 6, RUBRIC B3, B4, B5 and C3
+risk:      one run only; "answered from memory" is read from the reply text, not measured
+dataset:   questions/questions.json at commit cbb60a1; corpus requests v2.32.3; the same
+           word-search top 3 as top3_words_five_part
+result:    minimal against five-part: valid JSON 3 against 10, right place 3 against 6,
+           correct 3 against 6; results/top3_words_minimal.csv and Table 2
+changed:   kept the five-part prompt; its Reply format and Rules parts (integer line,
+           answer only from the code shown) are what the minimal prompt lacked
